@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="utf-8">
+    <title>metaleaf</title>
+    <meta name="description" content="テキストテキストテキストテキストテキストテキスト">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="shortcut icon" href="img/IMG_4193.jpg">
+    <link rel="stylesheet" href="https://unpkg.com/ress/dist/ress.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css">
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick-theme.css">
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+
+<body>
+    <!-- sun -->
+    <div class="move-sun"></div>
+    <div class="move-moon"></div>
+
+    <!-- cloud -->
+    <div class="fixed-cloud">
+        <div class="sky-cloud">
+            <!-- 左の雲 -->
+            <div class="cloud-wrapper-left">
+                <div class="cloud cloud-back">
+                    <img src="img/cloud.webp" alt="雲">
+                </div>
+                <div class="cloud cloud-front">
+                    <img src="img/cloud.webp" alt="雲">
+                </div>
+            </div>
+
+            <!-- 右の雲 -->
+            <div class="cloud-wrapper-right">
+                <div class="cloud cloud-back">
+                    <img src="img/cloud.webp" alt="雲">
+                </div>
+                <div class="cloud cloud-front">
+                    <img src="img/cloud.webp" alt="雲">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <h1 class="site-title">
+            <a href="index.html">
+                <img src="img/title-logo.jpg" alt="metaleaf">
+            </a>
+        </h1>
+
+        <nav class="site-nav">
+            <ul class="nav-list">
+                <li><a href="index.html">metaleafとは</a></li>
+                <li><a href="index.html">作業会</a></li>
+                <li><a href="index.html">セミナー</a></li>
+                <li><a href="index.html">FAQ</a></li>
+                <li><a href="index.html">Contact</a></li>
+            </ul>
+        </nav>
+
+        <div class="menu-container">
+            <div class="cloud-menu"></div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrapper">
+        <!-- メインビジュアル -->
+        <section class="mainvisual">
+            <h2 class="main-taitle">作業会の1日</h2>
+            <div class="floating schedule"></div>
+        </section>
+
+        <!-- スケジュール -->
+        <section class="schedule" id="schedule">
+            <!-- 6:00 -->
+            <section class="time-section" data-time="6:00">
+                <h3 class="time fade-up">
+                    <div class="time-indent">6:00</div>
+                    <div>朝活が、始まる。</div>
+                </h3>
+                <div class="time-line"></div>
+                <div class="content-flex fade-up">
+                    <!-- schedule-left -->
+                    <div class="schedule-text">
+                        <p>
+                            朝の静寂の中、 <br>
+                            まだ少し眠気が残るまま、<br>
+                            画面越しに集まる仲間たち。
+                        </p>
+                        <p>
+                            一人では続かない朝活も、 <br>
+                            <span>”共に頑張っている空気”</span>に背中を押されて、 <br>
+                            気づけば自然と手が動き出す。
+                        </p>
+                    </div>
+
+                    <!-- schedule-right -->
+                    <div class="schedule-image">
+                        <img src="img/image_42.png" alt="朝活している様子の写真">
+                    </div>
+                </div>
+
+
+            </section>
+
+            <!-- 8:00 -->
+            <section class="time-section" data-time="8:00">
+                <h3 class="time fade-up">
+                    <div class="time-indent">8:00</div>
+                    <div>黙々フロアで各自のタスク。</div>
+                </h3>
+                <div class="time-line"></div>
+                <div class="content-flex fade-up">
+                    <!-- schedule-left -->
+                    <div class="schedule-image">
+                        <img src="img/image_7.png" alt="黙々フロアでの作業風景">
+                    </div>
+
+                    <!-- schedule-right -->
+                    <div class="schedule-text">
+                        <p>
+                            動き出す、今日が始まる。<br>
+                            昨日の続きでもなく、<br>
+                            未来の予行演習でもない。
+                        </p>
+                        <p>
+                            今という一瞬に集中して、手を動かす。<br>
+                            ここから、またひとつ前に進む。
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 10:00 -->
+            <section class="time-section" data-time="10:00">
+                <h3 class="time fade-up">
+                    <div class="time-indent">10:00</div>
+                    <div>悩んだら、聞いてみる</div>
+                </h3>
+                <div class="time-line"></div>
+                <div class="content-flex fade-up">
+                    <!-- schedule-left -->
+                    <div class="schedule-text">
+                        <p>
+                            解決しなくても、<br>
+                            話すだけでちょっと気がラクになる。
+                        </p>
+                        <p>
+                            画面越しでも、気づけば<span>味方</span>がいた。<br>
+                            「自分だけじゃない」って思えた瞬間、<br>
+                            もう一歩進める気がした。
+                        </p>
+                    </div>
+
+                    <!-- schedule-right -->
+                    <div class="schedule-image">
+                        <img src="img/image_23.png" alt="話し合いの様子">
+                    </div>
+                </div>
+            </section>
+
+            <!-- 12:00 -->
+            <section class="time-section no-image" data-time="12:00">
+                <h3 class="time">
+                    <div class="time-indent">12:00</div>
+                    <div>心がほぐれる、ひととき</div>
+                </h3>
+                <div class="time-line"></div>
+                <div class="content-wrapper">
+                    <div class="schedule-content">
+                        <p>
+                            進捗の話は少し置いといて、<br>
+                            「今日の昼、なに食べた？」って会話でふっと笑う。
+                        </p>
+                        <p>
+                            同じ画面の前に、同じように頑張ってる人がいる。<br>
+                            それだけで、午後もまたやってみようって思えるんだ。
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 14:00 -->
+            <section class="time-section no-image" data-time="14:00">
+                <h3 class="time">
+                    <div class="time-indent">14:00</div>
+                    <div>気持ちを整えて、もう一踏ん張り</div>
+                </h3>
+                <div class="time-line"></div>
+                <div class="content-wrapper">
+                    <div class="schedule-content">
+                        <p>
+                            ふっと一息ついたお昼のあと、<br>
+                            午後の光がやさしく背中を押す。
+                        </p>
+                        <p>
+                            自然と集中モードに入って、<br>
+                            手元の課題に静かに向き合える時間。
+                        </p>
+                        <p>
+                            <span>ひとりじゃない</span>と感じられる安心が、<br>
+                            午後の原動力になる。
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 16:00 -->
+            <section class="time-section" data-time="16:00">
+                <h3 class="time">
+                    <div class="time-indent">16:00</div>
+                    <div>迷った時は、一声かけてみる。</div>
+                </h3>
+                <div class="time-line"></div>
+                <div class="content-flex">
+                    <!-- schedule-left -->
+                    <div class="schedule-image">
+                        <img src="img/image_21.png" alt="相談している様子">
+                    </div>
+
+                    <!-- schedule-right -->
+                    <div class="schedule-text">
+                        <p>
+                            ひとりで抱えすぎないように。<br>
+                            うまくいかない部分は、言葉にしてみるだけで<br>
+                            ふっと糸口が見えてくることもある。
+                        </p>
+                        <p>
+                            講師とのやりとりで、<br>
+                            思考が整理されて、進む方向が見えてくる。
+                        </p>
+                        <p>
+                            誰かと話すことで、<br>
+                            <span>「できそう」</span>の気持ちが少しずつ積み重なる。
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 18:00 -->
+            <section class="time-section no-image" data-time="18:00">
+                <h3 class="time">
+                    <div class="time-indent">18:00</div>
+                    <div>手を止めることも、大事な前進。</div>
+                </h3>
+                <div class="time-line"></div>
+                <div class="content-wrapper">
+                    <div class="schedule-content">
+                        <p>
+                            ずっと動き続けるだけが、前に進むことじゃない。<br>
+                            コーヒーをいれて深呼吸してみる。<br>
+                            ふと窓の外を見てみる。
+                        </p>
+                        <p>
+                            ゆるんだ思考に、また新しい余白が生まれて、<br>
+                            もう一歩進むためのエネルギーが満ちてくる。
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 20:00 -->
+            <section class="time-section night-section" data-time="20:00">
+                <div class="stars-container"></div>
+                <h3 class="time">
+                    <div class="time-indent">20:00</div>
+                    <div>静かな夜が、もう一度スイッチを入れてくれる。</div>
+                </h3>
+                <div class="time-line"></div>
+                <div class="content-wrapper">
+                    <div class="schedule-content">
+                        <p>
+                            空気が落ち着き始めた頃、<br>
+                            ふと手元を見つめて、また少しだけ取り組んでみようと思う。
+                        </p>
+                        <p>
+                            誰に言われたわけでもないけれど、<br>
+                            <span>やりたいと思えるこの気持ち</span>は、確かに前に進んでいる証。
+                        </p>
+                        <p>
+                            夜は静かだけど、心は静かじゃない。<br>
+                            今日を、もう少しだけ進めてみよう。
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 21:00 -->
+            <section class="time-section night-section" data-time="21:00">
+                <div class="stars-container"></div>
+                <h3 class="time">
+                    <div class="time-indent">21:00</div>
+                    <div>セミナーに参加。</div>
+                </h3>
+                <div class="time-line"></div>
+                <div class="content-flex">
+                    <!-- schedule-left -->
+                    <div class="schedule-text">
+                        <p>
+                            「こんな考え方があるのか」<br>
+                            「このスキル、自分もやってみたい」<br>
+                            セミナーに参加するたびに、<span>視野が広がる。</span>
+                        </p>
+                        <p>
+                            少しずつでも、確実にレベルアップしてる。<br>
+                            焦らず、でも確実に、前に進んでいくこの感覚が心地いい。
+                        </p>
+                        <p>
+                            今の自分にできることが増えていくたびに、<br>
+                            <span>もっとやってみたい</span>が強くなっていく。
+                        </p>
+                    </div>
+
+                    <!-- schedule-right -->
+                    <div class="schedule-image">
+                        <img src="img/image_13.png" alt="セミナー参加">
+                    </div>
+                </div>
+            </section>
+
+            <!-- 22:00 -->
+            <section class="time-section night-section" data-time="22:00">
+                <div class="stars-container"></div>
+                <h3 class="time">
+                    <div class="time-indent">22:00</div>
+                    <div>GitHub講座に参加。</div>
+                </h3>
+                <div class="time-line"></div>
+                <div class="content-flex">
+                    <!-- schedule-left -->
+                    <div class="schedule-image">
+                        <img src="img/image_36.png" alt="講座参加">
+                    </div>
+
+                    <!-- schedule-right -->
+                    <div class="schedule-text">
+                        <p>
+                            まわりの音が静まり返るこの時間、<br>
+                            画面の中の講座にぐっと引き込まれていく。
+                        </p>
+                        <p>
+                            つまずいていたことが腑に落ちた瞬間、<br>
+                            <span>できる</span>がまた一つ、手の中に増えた。
+                        </p>
+                        <p>
+                            日中よりも、自分のペースで深く学べるから、<br>
+                            苦手も、疑問も、しっかり向き合える。
+                        </p>
+                        <p>
+                            この時間の積み重ねが、<br>
+                            未来の<span>「頼られる自分」</span>をつくっていく。
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 23:00 -->
+            <section class="time-section night-section" data-time="23:00">
+                <div class="stars-container"></div>
+                <h3 class="time">
+                    <div class="time-indent">23:00</div>
+                    <div>チームメンバーと打ち合わせ。</div>
+                </h3>
+                <div class="time-line"></div>
+                <div class="content-flex">
+                    <!-- schedule-left -->
+                    <div class="schedule-text">
+                        <p>
+                            今日の進捗、困ってること、これからやりたいこと。<br>
+                            夜遅くても、誰かと話せるって、それだけで安心できる。
+                        </p>
+                        <p>
+                            ひとりで頑張るのもいいけど、<br>
+                            <span>仲間</span>と話せば、前よりずっと遠くに進める気がする。
+                        </p>
+                    </div>
+
+                    <!-- schedule-right -->
+                    <div class="schedule-image">
+                        <img src="img/image_29.png" alt="チームミーティング">
+                    </div>
+                </div>
+            </section>
+
+            <!-- 25:00 -->
+            <section class="time-section night-section" data-time="1:00">
+                <div class="stars-container"></div>
+                <h3 class="time">
+                    <div class="time-indent">25:00</div>
+                    <div>今日はここまで。ログアウト。</div>
+                </h3>
+                <div class="time-line"></div>
+                <div class="schedule-content">
+                    <p>
+                        深夜まで手を動かしたり、学んだり、誰かと話したり。<br>
+                        それぞれの時間を、自分なりに過ごせた一日だった。
+                    </p>
+                    <p>
+                        進んだことも、詰まったことも、全部まるごと今日の成果。<br>
+                        きっとまた明日、もう少し前に進める。
+                    </p>
+                    <p>
+                        だから今は、ひと息ついて画面を閉じよう。<br>
+                        明日に向けて、しっかり休もう。
+                    </p>
+                </div>
+            </section>
+        </section>
+
+        <!-- join us -->
+        <section class="join-us">
+            <div class="back-color"></div>
+            <h3 class="join-title">Join Us</h3>
+            <div class="item-flex">
+                <!-- left -->
+                <section class="join-left">
+                    <div class="join-left-text">
+                        <div class="vertical-par">
+                            <p class="vertical">挑み続ける意思が</p>
+                            <p class="vertical">仲間を育て</p>
+                            <p class="vertical">自分を高める</p>
+                        </div>
+                    </div>
+                    <div class="join-image">
+                        <img src="img/image_16.png" alt="metaleafの屋上の風景">
+                    </div>
+                </section>
+
+
+                <!-- right -->
+                <section class="join-right">
+
+                    <!-- english circle -->
+                    <div class="circle-text-wrapper">
+                        <!-- 回る円形テキスト -->
+                        <svg viewBox="0 0 700 700" class="circle-text-svg">
+                            <defs>
+                                <path id="circlePath" d="M 350, 350
+                                        m -300, 0
+                                        a 300,300 0 1,1 600,0
+                                        a 300,300 0 1,1 -600,0" />
+                            </defs>
+                            <text font-size="28" fill="#A3D8E4" letter-spacing="0.08em">
+                                <textPath href="#circlePath">
+                                    Grow with initiative • Learn with peers • Evolve beyond limits • Collaborate •
+                                </textPath>
+                            </text>
+                        </svg>
+                    </div>
+                    <!-- 中央の日本語テキスト＆ボタン -->
+                    <div class="circle-center-content">
+                        <h3 class="join-right-text">
+                            学ぶのが楽しくなる理由、<br>
+                            それは「仲間」がいるから。
+                        </h3>
+                        <p class="join-content">
+                            Metaleafでは、<br>
+                            気軽に学べる場所と、<br>
+                            <span>人と繋がる空間</span>を用意しています。<br>
+                            まずは一度、覗いてみてください。
+                        </p>
+
+                        <div class="btn-frame">
+                            <a class="btn" href="https://app.metalife.co.jp/spaces">
+                                <span class="cta-icon">→</span>
+                                <span class="cta-text">覗いてみる</span>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </section>
+
+
+
+
+
+    </main>
+
+    <footer class="wrapper">
+        <div class="container">
+            <div class="page-top animation">
+                <a href="#">
+                    <img src="img/cloud.webp" alt="pagetop">
+                    <p>PAGE TOP</p>
+                </a>
+            </div>
+
+            <div class="footer-box">
+                <div class="footer-container">
+                    <div class="footer-left">
+                        <a href="#" class="footer-logo">
+                            <img src="img/title-logo.jpg" alt="metaleafのロゴ">
+                        </a>
+                    </div>
+
+                    <span class="border"></span>
+
+                    <div class="footer-middle">
+                        <ul class="footer-nav">
+                            <li><a href="index.html">metaleafとは</a></li>
+                            <li><a href="index.html">作業会</a></li>
+                            <li><a href="index.html">セミナー</a></li>
+                            <li><a href="index.html">FAQ</a></li>
+                            <li><a href="index.html">Contact</a></li>
+                        </ul>
+                    </div>
+
+                    <span class="border"></span>
+
+                    <div class="footer-right">
+                        <div class="sns-links">
+                            <a href="https://www.instagram.com/kakashi.programming.lab" target="_blank" rel="noopener noreferrer" class="sns-box">
+                                <img src="img/sns.jpeg"
+                                    alt="Instagram">
+                                <p>かかしさん</p>
+                            </a>
+                            <a href="https://www.instagram.com/iruka.freelance" target="_blank" rel="noopener noreferrer" class="sns-box">
+                                <img src="img/sns.jpeg"
+                                    alt="Instagram">
+                                <p>いるかさん</p>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- footer-bottom -->
+            <div class="footer-bottom">
+                <p>©metaleaf</p>
+                <div class="footer-links">
+                    <a href="https://metalife.co.jp/privacy-policy/">プライバシーポリシー</a>
+                    <a href="https://metalife.co.jp/terms-of-service/">利用規約</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.js"></script>
+    <script src="./main.js"></script>
+</body>
+
+</html>

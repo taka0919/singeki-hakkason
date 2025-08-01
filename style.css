@@ -1,0 +1,4143 @@
+@charset "utf-8";
+html, body {
+    height: auto;
+    overflow-x: hidden;
+}
+
+body {
+    background: linear-gradient(to bottom, #E8F8FF, #AFAED1);
+    font-family: "Poppins", sans-serif;
+    position: relative;
+}
+
+.bg {
+    background: #E8F8FF;
+}
+
+img {
+    width: 100%;
+    vertical-align: bottom;
+    object-fit: cover;
+}
+
+li {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    display: block;
+}
+
+.wrapper {
+    margin: 0 auto;
+    max-width: 1440px;
+}
+
+.warp {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3% 4%;
+    text-align: center;
+}
+
+
+
+/* 背景含むオープニングエリア */
+#opening {
+    position: fixed;
+    inset: 0;
+    background: #E8F8FF;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.75s ease;
+    opacity: 1;
+}
+
+/* 背景画像用のぼかしレイヤー */
+#opening::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url('img/metalife_logo-Dc_Lx5fk\ 3.svg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    filter: blur(1.5px);
+    z-index: -1;
+}
+  
+/* タイピング表示用（中央） */
+#main-text-copy {
+    text-align: center;
+    color: #f1f1f1;
+    -webkit-text-stroke: 3px black;
+    text-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    font-weight: bold;
+}
+
+.highlight {
+    color: #22978B; /* 例えば緑っぽくしたい場合 */
+}
+  
+#main-text-copy h2 {
+    font-size: 160px;
+    white-space: nowrap;
+    overflow: hidden;
+    animation: blink 0.8s step-end infinite;
+}
+  
+@keyframes blink {
+    50% {
+      border-color: transparent;
+    }
+}
+  
+/* 移動後に左上で固定表示される用 */
+#main-text {
+    position: absolute;
+    top: 15%;
+    left: 4%;
+    font-size: 2rem;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 1s ease;
+}
+  
+#main-text.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/*-------------------------------------------
+index.html
+-------------------------------------------*/
+
+/* -----------------------
+header
+-------------------------- */
+
+
+/* header */
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 90%;
+    height: 80px;
+    margin: auto;
+    margin-top: 20px;
+    padding: 0 30px;
+    border-radius: 40px;
+    background-color: #fff;
+}
+
+.site-title {
+    width: 180px;
+}
+
+.site-title img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.site-nav .nav-list {
+    display: flex;
+}
+
+.nav-list li {
+    margin-right: 30px;
+}
+
+.nav-list li a {
+    position: relative;
+    padding-bottom: 5px;
+    font-size: 16px;
+    color: #000;
+}
+
+.nav-list li a::after {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1px;
+    background: #333;
+    opacity: 0;
+    content: '';
+    transition: 0.3s ease;
+}
+
+.nav-list li a:hover::after {
+    opacity: 1;
+    transform: translateY(5px);
+}
+
+.menu-container {
+    display: none;
+}
+
+/* ----------------------
+main
+------------------------- */
+/* 太陽 */
+.sun {
+    width: 1300px;
+    height: 1300px;
+    background: orange;
+    border-radius: 50%;
+    box-shadow: 0 0 30px rgba(255, 165, 0, 0.5);
+    position: absolute;
+    right: -25%;
+    top: 23%;
+    animation: sunrise 5s ease-in-out forwards;
+    overflow: hidden;
+}
+
+.sun span {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: black; 
+    top: 50px;
+}
+
+.visible {
+    /* margin: 16vh 0 0 5%; */
+    font-size: 4rem;
+    text-align: left;
+}
+
+.visible span {
+    color: green;
+    text-shadow: 4px 5px 3px #006400;
+}
+
+/* 左目 */
+.sun span:first-child {
+    left: 35%; 
+}
+
+/* 右目 */
+.sun span:last-child {
+    left: 30%;
+    top: 5%;
+}
+
+/* 雲 */
+
+.kv-cloud {
+    position: absolute;
+    animation: sunrise 3s ease-in-out forwards;
+    width: 1300px;
+    right: -15%;
+    bottom: -20%;
+}
+
+.kv-cloud-front {
+    position: absolute;
+    animation: sunrise 1s ease-in-out forwards;
+    width: 1300px;
+    right: -95px;
+    bottom: -40%;
+}
+
+@keyframes sunrise {
+    0% {
+        transform: translateY(100px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.kv-cloud,
+.kv-cloud-front {
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+/* かもめ */
+
+.mainvisual {
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+}
+
+  /* かもめの画像 */
+.kv-icon {
+    position: absolute;
+    left: 5%;
+    bottom: 17%;
+    width: 600px; 
+    animation: fadeIn 3s ease-out forwards;
+    opacity: 0;
+    z-index: 1;
+}
+
+.kv-icon img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+  /* ふわっと表示 */
+@keyframes fadeIn {
+    0% {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* event */
+
+.sec-title {    
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 60px;
+    margin-top: 25vh;
+    text-align: center;
+    font-size: 2rem;
+}
+
+.sec-title::before {
+    border-top: 1px solid;
+    content: "";
+    width: 28%;
+}
+
+.sec-title::after {
+    border-top: 1px solid;
+    content: "";
+    width: 28%;
+}
+
+.event-flex {
+    display: flex;
+    align-items: center; 
+    justify-content: space-between;
+}
+
+.circle {
+    width: 640px;
+    height: 1280px;
+    border-radius: 0 640px 640px 0;
+    background: orange;
+    background-size: cover;
+    background-position: center;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.circle h3 {
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+
+.circle-text {
+    max-width: 600px;
+    font-weight: bold;
+    font-size: 2rem;
+    margin-top: 60px;
+}
+
+.circle-text a {
+    border-radius: 50px;
+}
+
+.circle-text p {
+    margin-top: 40px;
+}
+
+button {
+    margin-top: 40px;
+    padding: 16px 80px;
+    background-color: orange;
+    color: white;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+/* アニメーション 　ふわふわ動く*/
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.circle {
+    animation: pulse 5s ease-in-out infinite;
+}
+
+/* detail */
+/* 作業会の様子 */
+
+.detail-flex {
+    display: flex;
+    align-items: center; 
+    flex-wrap: wrap; 
+    justify-content: center;
+    margin-top: 100px;
+    position: relative;
+}
+
+.detail-flex p {
+    text-align: center;
+    font-weight: bold;
+}
+
+.detail-text {
+    border: 2px solid orange; 
+    background-color: antiquewhite; 
+    padding: 120px;          
+    max-width: 460px;
+    text-align: center;
+    margin-top: 33px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.detail-text:hover {
+    cursor: pointer;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+    background: orange(255, 255, 255, 1);
+}
+
+.detail-img {
+    position: relative;
+    z-index: 1;
+    margin-left: -5%;  
+}
+
+.detail-img:hover {
+    cursor: pointer;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+    background: orange(255, 255, 255, 1);
+}
+
+.detail-img img {
+    width: 100%;
+    display: block;
+    max-width: 460px;
+}
+
+.detail-group:nth-child(odd) .detail-img {
+    margin-left: -5%;
+}
+
+.detail-group:nth-child(even) .detail-img {
+    margin: -30px -80px 0 0;
+}
+
+.detail-size {
+    height: 30vh;
+}
+
+/* スライド */
+
+.detail-flex.slide-left {
+    opacity: 0;
+    transform: translateX(-100px);
+    transition: all 0.8s ease;
+}
+
+.detail-flex.slide-right {
+    opacity: 0;
+    transform: translateX(100px);
+    transition: all 0.8s ease;
+}
+
+.detail-flex.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+
+/* event 下の部分 */
+.detail-group:nth-child(even) .detail-flex {
+    flex-direction: row-reverse;
+}
+
+.circle:nth-child(2) {
+    border-radius: 640px 0 0 640px;
+}
+
+.event-flex.reverse .circle-text {
+    margin-left: 80px;
+}
+
+/* QAF */
+.voice {
+    padding: 20px;
+    max-width: 1440px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.voice::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(216, 241, 251, 0.3) 0%, rgba(255, 255, 255, 0.1) 100%);
+    z-index: -1;
+}
+
+.voice-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 60px;
+    padding: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    opacity: 0;
+    transform: translateY(100px);
+    transition: all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.voice-grid.animate {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.voice-card {
+    position: relative;
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    height: 500px;
+    transform-style: preserve-3d;
+    will-change: transform;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    opacity: 0;
+    transform: translateY(50px) scale(0.95);
+    transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* カードが表示された後は、ホバー効果を有効にする */
+.voice-card.animate {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* quali-tas風のパララックス効果 */
+.voice-card.parallax {
+    transform: translateY(var(--parallax-y, 0));
+}
+
+.voice-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: left 0.6s ease;
+    z-index: 2;
+}
+
+.voice-card:hover::before {
+    left: 100%;
+}
+
+.voice-card:hover {
+    transform: translateZ(50px);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+    z-index: 10;
+}
+
+.voice-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    perspective: 1000px;
+}
+
+.voice-card-front,
+.voice-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    transition: all 0.6s ease;
+    transform-style: preserve-3d;
+    transform-origin: left center;
+}
+
+.voice-card-front {
+    transform: translateX(0);
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    height: 100%;
+    justify-content: center;
+    transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 2;
+    backface-visibility: hidden;
+    transform-origin: left center;
+}
+
+.voice-card-front::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #28a745 0%, #20c997 100%);
+}
+
+.voice-card:hover .voice-card-front {
+    transform: translateX(-100%);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.voice-card-back {
+    transform: translateX(100%);
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    color: white;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+    opacity: 1;
+    transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    pointer-events: none;
+    z-index: 1;
+    backface-visibility: hidden;
+    transform-origin: left center;
+}
+
+/* デバッグ用：一時的にvoice-card-backを表示 */
+.voice-card.animate .voice-card-back {
+    transform: translateX(109%);
+    pointer-events: auto;
+    z-index: 2;
+}
+
+.voice-card-back::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #fff 0%, #f8f9fa 100%);
+}
+
+.voice-card:hover .voice-card-back {
+    transform: translateX(0);
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 2;
+}
+
+/* 削除 - 新しいホバー効果に置き換え */
+
+.voice-card-image {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-bottom: 30px;
+    border: 6px solid white;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+    transition: all 0.4s ease;
+}
+
+.voice-card:hover .voice-card-image {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+}
+
+.voice-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.voice-card-title {
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #333;
+    position: relative;
+}
+
+.voice-card-title::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 2px;
+    background: linear-gradient(90deg, #28a745 0%, #20c997 100%);
+    border-radius: 1px;
+}
+
+.voice-card-name {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.voice-card-quote {
+    font-size: 1.1rem;
+    color: #555;
+    line-height: 1.6;
+    font-style: italic;
+    max-width: 280px;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.voice-card:hover .voice-card-quote {
+    transform: translateY(-5px);
+    color: #28a745;
+}
+
+.voice-card-quote::before {
+    content: '"';
+    position: absolute;
+    top: -10px;
+    left: -15px;
+    font-size: 2rem;
+    color: #28a745;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.voice-card:hover .voice-card-quote::before {
+    opacity: 1;
+    transform: scale(1.2);
+}
+
+.voice-card-subtitle {
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    line-height: 1.4;
+    position: relative;
+}
+
+.voice-card-subtitle::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 60px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 1px;
+}
+
+.voice-card-detail p {
+    margin-bottom: 15px;
+    line-height: 1.6;
+    font-size: 0.9rem;
+}
+
+.voice-card-detail strong {
+    color: #ffd700;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.voice-card-detail strong::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #ffd700;
+    transition: width 0.3s ease;
+}
+
+.voice-card:hover .voice-card-detail strong::after {
+    width: 100%;
+}
+/* sns */
+
+.sns {
+    flex-direction: row;
+    gap: 50px;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+.sns a {
+    width: 350px;
+    padding: 30px;
+    background: #E8F8FF;
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.sns a:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+    border-color: rgba(0, 153, 68, 0.4);
+}
+
+.sns a p {
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin: 15px 0;
+    color: #333;
+}
+
+.sns a p:last-child {
+    font-size: 1.2rem;
+    color: #666;
+    margin-top: 20px;
+}
+
+.sns a img {
+    width: 160px;
+    height: 160px;
+    border-radius: 20px;
+    object-fit: cover;
+    margin: 15px auto;
+    display: block;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* CONTACTテキスト - タイピング風 */
+.typing {
+    font-size: 2rem;
+    overflow: hidden;
+    display: block;        
+    white-space: normal;    
+    margin-bottom: 1rem;
+}
+
+.contact-text {
+    margin-bottom: 10vh;
+}
+
+.contact-text p {
+    line-height: 2.5;
+}
+
+/* SNSポンポン */
+.sns {
+    display: flex;
+    margin-top: 40px;
+    width: 80%;
+    justify-content: space-between;
+    margin: 0 auto;
+    gap: 20px;
+}
+
+.sns a {
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.4s ease;
+    text-align: center;
+}
+
+.sns a.pop {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* ------------------------
+footer
+--------------------------- */
+/* ========== 1. 全体レイアウト ========== */
+
+footer {
+    padding-bottom: 100px;
+    text-align: center;
+    background: #E8F8FF;
+}
+
+.container {
+    position: relative;
+    width: 90%;
+    margin: 0 auto;
+    padding-bottom: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 100px;
+    background-color: #FFF;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+
+/* ========== 2. フッター内セクション ========== */
+
+.footer-box {
+    display: inline-block;
+    width: 80%;
+    padding: 100px 20px 0 20px;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    width: 100%;
+    gap: 50px;
+    border-bottom: 2px dotted rgba(0, 0, 0, 0.5);
+}
+
+.footer-left,
+.footer-middle,
+.footer-right {
+    width: 33%;
+}
+
+
+/* ========== 3. 各コンテンツ ========== */
+
+/* --- ロゴ --- */
+.footer-logo {
+    display: inline-block;
+    width: 100%;
+}
+
+.footer-logo img {
+    display: block;
+    margin: 0 auto;
+}
+
+
+/* --- ナビゲーション --- */
+.footer-nav {
+    width: 100%;
+}
+
+.footer-nav li {
+    margin-bottom: 15px;
+    font-size: 20px;
+    text-align: left;
+}
+
+.footer-nav a {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 3px;
+    color: #000;
+}
+
+.footer-nav a::before {
+    content: "-";
+    margin-right: 8px;
+}
+
+.footer-nav a::after {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1px;
+    content: '';
+    background: #333;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.footer-nav a:hover::after {
+    transform: translateY(5px);
+    opacity: 1;
+}
+
+
+/* --- 中央のボーダー線 --- */
+.footer-container .border {
+    display: block;
+    width: 1px;
+    height: 150px;
+    margin: 0 15px;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+
+/* --- SNSボックス --- */
+.footer-links {
+    width: 100%;
+    display: flex;
+}
+
+.sns-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: auto;
+    margin-bottom: 20px;
+    padding: 30px 10px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    background: #E8F8FF;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.sns-box:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 1);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+.sns-box img {
+    width: 60px;
+    margin-right: 10px;
+}
+
+.sns-box p {
+    font-size: 16px;
+    text-align: center;
+}
+
+
+/* --- フッター下部 --- */
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 80px;
+    opacity: 0.5;
+}
+
+.footer-bottom p {
+    width: 100%;
+}
+
+.footer-links a {
+    margin-right: 50px;
+    color: #000;
+    border-bottom: 1px solid #000;
+}
+
+/* ========== 4. ページトップボタン ========== */
+
+.page-top {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: inline-block;
+    width: 200px;
+    /* z-index: 10; */
+}
+
+.page-top a {
+    position: relative;
+    display: block;
+}
+
+.page-top p {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #333;
+    font-weight: bold;
+}
+
+
+/* ========== 5. アニメーション ========== */
+
+.animation {
+    scale: 1;
+    animation: fuwafuwa 2s linear infinite;
+}
+
+@keyframes fuwafuwa {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+}
+
+/* ========== 1. 全体レイアウト ========== */
+/* ========== 2. 個別スタイル =========== */
+/* ========== 3. タイポグラフィ ========== */
+/* ========== 4. ビジュアル ========== */
+/* ========== 5. アニメーション ========== */
+
+
+
+/*-------------------------------------------
+metaleaf.html
+-------------------------------------------*/
+/* ========== CSS変数定義 ========== */
+:root {
+    /* カラーパレット */
+    --primary-color: #E8F8FF;
+    --secondary-color: #FFCF82;
+    --accent-color: #333;
+    --text-color: #000;
+    --white: #fff;
+    --light-gray: #f5f5f5;
+    --border-color: rgba(0, 0, 0, 0.1);
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+
+    /* フォントサイズ */
+    --font-xs: 0.8rem;
+    --font-sm: 0.9rem;
+    --font-base: 1rem;
+    --font-lg: 1.1rem;
+    --font-xl: 1.2rem;
+    --font-2xl: 1.5rem;
+    --font-3xl: 1.8rem;
+    --font-4xl: 2rem;
+    --font-5xl: 2.5rem;
+    --font-6xl: 3rem;
+
+    /* スペーシング */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+    --spacing-2xl: 4rem;
+    --spacing-3xl: 6rem;
+
+    /* ボーダー半径 */
+    --radius-sm: 8px;
+    --radius-md: 15px;
+    --radius-lg: 20px;
+    --radius-xl: 30px;
+    --radius-full: 50%;
+
+    /* シャドウ */
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.1);
+    --shadow-xl: 0 12px 24px rgba(0, 0, 0, 0.1);
+
+    /* トランジション */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+    --transition-slow: 0.5s ease;
+
+    /* ブレークポイント */
+    --mobile: 430px;
+    --tablet: 1024px;
+
+    /* レイアウト */
+    --container-padding: 4%;
+    --section-padding: 80px 4%;
+    --card-padding: 30px;
+}
+
+img {
+    max-width: 100%;
+    vertical-align: bottom;
+    object-fit: cover;
+}
+
+a {
+    text-decoration: none;
+}
+
+li {
+    list-style: none;
+}
+
+.section-title {
+    text-align: center;
+}
+
+* {
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--primary-color);
+    position: relative;
+    overflow-x: hidden;
+}
+
+.section-title {
+    text-align: center;
+}
+
+/* グローバルな浮遊要素 */
+.floating {
+    position: absolute;
+    background: var(--secondary-color);
+    border-radius: var(--radius-full);
+    animation: floatingMove 20s ease-in-out infinite;
+    z-index: -1;
+}
+
+.floating:nth-child(1) {
+    top: 20%;
+    left: 15%;
+    width: 8rem;
+    height: 8rem;
+    animation-delay: 0s;
+    animation-duration: 25s;
+}
+
+.floating:nth-child(2) {
+    top: 61%;
+    right: 18%;
+    width: 6rem;
+    height: 6rem;
+    animation-delay: 5s;
+    animation-duration: 30s;
+}
+
+.floating:nth-child(3) {
+    top: 30%;
+    right: 25%;
+    width: 4rem;
+    height: 4rem;
+    animation-delay: 10s;
+    animation-duration: 20s;
+}
+
+.floating:nth-child(4) {
+    top: 70%;
+    left: 20%;
+    width: 5rem;
+    height: 5rem;
+    animation-delay: 15s;
+    animation-duration: 35s;
+}
+
+.floating:nth-child(5) {
+    top: 15%;
+    left: 60%;
+    width: 7rem;
+    height: 7rem;
+    animation-delay: 20s;
+    animation-duration: 28s;
+}
+
+.floating:nth-child(6) {
+    top: 38%;
+    right: 20%;
+    width: 6rem;
+    height: 6rem;
+    animation-delay: -2s;
+    transform: translateY(-18px) rotate(0.3deg);
+}
+
+.floating:nth-child(7) {
+    top: 77%;
+    left: 30%;
+    width: 3rem;
+    height: 3rem;
+    animation-delay: 3s;
+    animation-duration: 22s;
+}
+
+.floating:nth-child(8) {
+    top: 30%;
+    right: 45%;
+    width: 5rem;
+    height: 5rem;
+    animation-delay: 7s;
+    animation-duration: 33s;
+}
+
+.floating:nth-child(9) {
+    top: 65%;
+    right: 54%;
+    width: 4rem;
+    height: 4rem;
+    animation-delay: 12s;
+    animation-duration: 26s;
+}
+
+.floating:nth-child(10) {
+    top: 15%;
+    left: 15%;
+    width: 6rem;
+    height: 6rem;
+    animation-delay: 18s;
+    animation-duration: 31s;
+}
+
+.floating:nth-child(11) {
+    top: 90%;
+    right: 30%;
+    width: 3rem;
+    height: 3rem;
+    animation-delay: 25s;
+    animation-duration: 24s;
+}
+
+.floating:nth-child(12) {
+    top: 45%;
+    left: 5%;
+    width: 4rem;
+    height: 4rem;
+    animation-delay: 8s;
+    animation-duration: 29s;
+}
+
+.floating:nth-child(13) {
+    top: 75%;
+    left: 60%;
+    width: 5rem;
+    height: 5rem;
+    animation-delay: 14s;
+    animation-duration: 27s;
+}
+
+.floating:nth-child(14) {
+    top: 33%;
+    right: 4%;
+    width: 3rem;
+    height: 3rem;
+    animation-delay: 22s;
+    animation-duration: 32s;
+}
+
+.floating:nth-child(15) {
+    top: 52%;
+    left: 29%;
+    width: 6rem;
+    height: 6rem;
+    animation-delay: 16s;
+    animation-duration: 25s;
+}
+
+@keyframes floatingMove {
+    0% {
+        transform: translateY(0px) rotate(0deg);
+    }
+
+    25% {
+        transform: translateY(-20px) rotate(90deg);
+    }
+
+    50% {
+        transform: translateY(-10px) rotate(180deg);
+    }
+
+    75% {
+        transform: translateY(-30px) rotate(270deg);
+    }
+
+    100% {
+        transform: translateY(0px) rotate(360deg);
+    }
+}
+/* ----------------------
+main
+------------------------- */
+/* .mainvisuasl  */
+.mainvisual {
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 0 4%;
+}
+
+/* mainvisual内のfloating要素 */
+.mainvisual .floating {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 10rem;
+    height: 10rem;
+    background: var(--secondary-color);
+    border-radius: 50%;
+    z-index: 1;
+    animation: floatingMove 20s ease-in-out infinite;
+}
+
+/* mainvisual内のfloating要素の目 */
+.mainvisual .floating::before,
+.mainvisual .floating::after {
+    content: '';
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+    top: 30%;
+    width: 2rem;
+    height: 2rem;
+    animation: blink 3s ease-in-out infinite;
+    border: 2px solid #333;
+}
+
+.mainvisual .floating::before {
+    left: 25%;
+    background: radial-gradient(circle, #333 30%, #fff 30%);
+}
+
+.mainvisual .floating::after {
+    right: 25%;
+    background: radial-gradient(circle, #333 30%, #fff 30%);
+}
+
+
+/* スクロール矢印 */
+.scroll-arrow {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 15px;
+    border-radius: 30px;
+    background: rgba(40, 167, 69, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    z-index: 2;
+}
+
+.scroll-arrow:hover {
+    transform: translateX(-50%) translateY(5px);
+    background: rgba(40, 167, 69, 1);
+    border-color: rgba(255, 255, 255, 1);
+    box-shadow: 0 8px 25px rgba(40, 167, 69, 0.4);
+}
+
+.arrow {
+    width: 20px;
+    height: 20px;
+    border-right: 3px solid #fff;
+    border-bottom: 3px solid #fff;
+    transform: rotate(45deg);
+    animation: arrowBounce 2s infinite;
+    margin-bottom: 10px;
+}
+
+.scroll-text {
+    font-size: 0.8rem;
+    color: #fff;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    animation: textFade 2s infinite;
+}
+
+@keyframes arrowBounce {
+
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+        transform: rotate(45deg) translateY(0);
+    }
+
+    40% {
+        transform: rotate(45deg) translateY(-10px);
+    }
+
+    60% {
+        transform: rotate(45deg) translateY(-5px);
+    }
+}
+
+@keyframes textFade {
+
+    0%,
+    100% {
+        opacity: 0.6;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+
+.main-taitle {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: white;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    position: relative;
+    z-index: 2;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: titleFadeIn 1.5s ease forwards 0.5s;
+    letter-spacing: 2px;
+}
+
+@keyframes titleFadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* metaleafの説明  */
+.explanation {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 80px 40px;
+    position: relative;
+    z-index: 1;
+}
+
+
+
+.explanation h3 {
+    margin-bottom: 4rem;
+    font-weight: 700;
+    font-size: 2.2rem;
+    line-height: 1.4;
+    position: relative;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease;
+}
+
+.explanation h3.animate {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* アンダーラインを削除 */
+
+.explanation p {
+    max-width: 900px;
+    line-height: 2.2;
+    font-size: 1.1rem;
+    color: #555;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease 0.3s;
+    text-align: justify;
+    text-align-last: center;
+    position: relative;
+    z-index: 1;
+}
+
+.explanation p.animate {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* テキスト内の強調部分 */
+.explanation p strong {
+    color: #28a745;
+    font-weight: 600;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.explanation p strong::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #28a745 0%, #20c997 100%);
+    transition: width 0.3s ease;
+}
+
+.explanation p:hover strong::after {
+    width: 100%;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* expandWidthアニメーションも削除 */
+
+/* メタリーフの特徴 */
+
+.feature,
+.event {
+    max-width: 1440px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+.wid {
+    padding: 20px;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    margin-bottom: 60px;
+    text-align: center;
+    color: #2c3e50;
+    font-weight: 700;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+    border-radius: 2px;
+}
+
+.feature-box,
+.event-box {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    position: relative;
+    margin-bottom: 80px;
+    gap: 40px;
+    padding: 40px;
+    border-radius: 20px;
+    opacity: 0;
+    transform: translateX(-100px);
+    transition: all 0.8s ease;
+}
+
+.feature-box:nth-child(even),
+.event-box:nth-child(even) {
+    transform: translateX(100px);
+}
+
+.feature-box.animate,
+.event-box.animate {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.feature-image,
+.event-image {
+    width: 50%;
+    height: 450px;
+    flex: 1;
+    position: relative;
+}
+
+.feature-image::before,
+.event-image::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    border-radius: 15px;
+    z-index: -1;
+    opacity: 0.1;
+}
+
+.feature-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 15px;
+    display: block;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.event-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 15px;
+    display: block;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-image img:hover,
+.event-image img:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+.feature-text,
+.event-text {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    flex: 1;
+    height: 450px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.feature-text:hover,
+.event-text:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+    background: rgba(255, 255, 255, 1);
+}
+
+.feature-text h3,
+.event-text h3 {
+    font-size: 1.5rem;
+    margin-bottom: 16px;
+}
+
+.feature-text p,
+.event-text p {
+    font-size: 1rem;
+}
+
+/* セミナーセクション */
+.seminar {
+    padding: 20px;
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+.seminar .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 72px;
+    padding: 40px;
+}
+
+.seminar .item {
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.seminar .item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.seminar .item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.seminar .item-text {
+    padding: 20px;
+}
+
+.seminar .new {
+    color: #e74c3c;
+    font-weight: bold;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+}
+
+.seminar .date {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+}
+
+.seminar .item-title {
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin-bottom: 16px;
+    color: #333;
+}
+
+.seminar .skill-get {
+    font-weight: bold;
+    color: #555;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+.seminar .skill {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+    padding-left: 10px;
+}
+
+
+/* ========== 1. 全体レイアウト ========== */
+/* ========== 2. 個別スタイル =========== */
+/* ========== 3. タイポグラフィ ========== */
+/* ========== 4. ビジュアル ========== */
+/* ========== 5. アニメーション ========== */
+
+
+
+/*-------------------------------------------
+schedule.html
+-------------------------------------------*/
+
+/* ----------------------
+main
+------------------------- */
+
+/* mainvisual内のfloating要素 */
+.mainvisual .schedule {
+    position: absolute;
+    top: 20%;
+    left: 15%;
+    width: 10rem;
+    height: 10rem;
+    background: var(--secondary-color);
+    border-radius: 50%;
+    z-index: 1;
+    animation: floatingMove 20s ease-in-out infinite;
+}
+
+.main-text {
+    position: absolute;
+    top: 30%;
+    left: 15%;
+    font-size: 4rem;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 1s ease;
+}
+
+.main-title {
+    font-size: 56px;
+}
+
+.main-subtitle {
+    font-size: 24px;
+}
+
+.main-subtitle span {
+    color: #009944;
+}
+
+/* ========== 1. 全体レイアウト ========== */
+.time-section {
+    position: relative;
+    width: 100%;
+    z-index: 1;
+    margin-bottom: 250px;
+}
+
+.time-section:last-child {
+    margin-bottom: 50px;
+}
+
+.content-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: calc(100vh - 140px);
+}
+
+.content-flex {
+    display: flex;
+    align-items: center;
+    height: 70%;
+}
+
+.schedule-content {
+    display: flex;
+    flex-direction: column;
+    margin: auto;
+    align-items: flex-start;
+    max-width: 600px;
+    width: 100%;
+    font-size: 32px;
+}
+
+.night-section {
+    position: relative;
+    overflow: hidden;
+}
+
+.no-image {
+    margin-bottom: 100px;
+}
+
+/* ========== 2. 個別スタイル ========== */
+.time {
+    display: flex;
+    margin: 40px 60px;
+}
+
+.time-indent {
+    margin-right: 1rem;
+    font-weight: normal;
+}
+
+.time-line {
+    width: 170px;
+    height: 1px;
+    margin: 30px 50px;
+}
+
+.schedule-text {
+    width: 50%;
+    margin: auto;
+    padding: 0 2%;
+    font-size: 32px;
+}
+
+.schedule-text p {
+    margin-bottom: 32px;
+    line-height: 1.8;
+}
+
+.schedule-content p {
+    width: 100%;
+    margin-bottom: 32px;
+    text-align: left;
+    line-height: 1.8;
+}
+
+.schedule-image {
+    width: 50%;
+    margin: 0 2%;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+}
+
+
+/* ========== 3. タイポグラフィ ========== */
+.time {
+    font-size: 40px;
+}
+
+.schedule-content {
+    font-size: 32px;
+}
+
+.schedule-text {
+    font-size: 32px;
+}
+
+.schedule-text p span,
+.schedule-content p span {
+    font-weight: bold;
+}
+
+
+/* ========== 4. ビジュアル ========== */
+.time-line {
+    background-color: #333;
+}
+
+.schedule-text p span,
+.schedule-content p span {
+    color: #009944;
+}
+
+.schedule-image:hover {
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+    transform: translateY(-3px);
+}
+
+
+/* ========== 5. アニメーション ========== */
+.stars-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -15;
+    pointer-events: none;
+}
+
+.star {
+    position: absolute;
+    background: yellow;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: twinkle 2s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 0.2; }
+}
+
+/* ========== 1. 全体レイアウト ========== */
+.move-sun, .move-moon {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -10;
+    opacity: 0;
+    transition: opacity 0.8s ease, top 0.4s ease, left 0.4s ease;
+    will-change: transform, opacity;
+    transform: translate(-50%, -50%);
+}
+
+
+/* ========== 2. 個別スタイル ========== */
+.move-sun {
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(
+        circle,
+        rgba(255, 242, 215, 1) 0%,
+        rgba(250, 243, 236, 0.8) 100%);
+    box-shadow: 0 0 60px rgba(255, 242, 215, 0.7);
+}
+
+.move-moon {
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle at 40% 40%, #FFD77B, #F9B43A);
+    box-shadow: 0 0 20px #E6B45D;
+    /* マスクで月の形を演出 */
+    mask-image: radial-gradient(circle at 70% 50%, transparent 50%, black 51%);
+    mask-composite: exclude;
+    -webkit-mask-image: radial-gradient(circle at 70% 50%, transparent 50%, black 51%);
+    -webkit-mask-composite: destination-out;
+}
+
+/* 各セクションのアニメーション */
+.fade-up {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 1s ease, transform 1s ease;
+}
+  
+.fade-up.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+
+
+/* ========== 1. 全体レイアウト ========== */
+
+/* 雲全体の固定配置エリア */
+.footer,
+.footer-box {
+    position: relative;
+    overflow: hidden;
+}
+
+.fixed-cloud {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.sky-cloud {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    width: 100%;
+    padding: 0 5%;
+}
+
+/* 雲本体 */
+.cloud {
+    position: absolute;
+    width: 400px;
+    height: 25vh;
+}
+
+.footer-cloud {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+
+/* ========== 2. 雲の個別スタイル（前後・左右） ========== */
+
+/* 雲を包む枠（左右両方） */
+.cloud-wrapper-left,
+.cloud-wrapper-right {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 35vw;
+    height: 30vh;
+    z-index: 10;
+    gap: 5px;
+    pointer-events: none;
+}
+
+/* 後ろの雲（共通） */
+.cloud-back {
+    position: absolute;
+}
+
+/* 左の雲の位置調整 */
+.cloud-wrapper-left {
+    transform: translate(-8vw, 15vh);
+}
+
+/* 右の雲の位置調整 */
+.cloud-wrapper-right {
+    transform: translate(16vw, 15vh);
+}
+
+/* 左後ろの雲の位置調整 */
+.cloud-wrapper-left .cloud-back {
+    transform: translate(-6vw, -8vh);
+}
+
+/* 右後ろの雲の位置調整 */
+.cloud-wrapper-right .cloud-back {
+    transform: translate(6vw, -8vh);
+}
+
+
+
+/* ========== 3. ビジュアルパーツ ========== */
+.cloud-wrapper.show {
+    bottom: 30px;
+    opacity: 1;
+}
+
+/* back */
+.back-color {
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(to bottom, #B9BAD9, #E8F8FF);
+    
+}
+
+.back-color img {
+    width: 100%;
+}
+
+
+/* ========== 1. 全体レイアウト ========== */
+
+.join-us {
+    padding-bottom: 150px;
+    background: #E8F8FF;
+}
+
+.item-flex {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+
+/* ========== 2. タイトル・テキスト部分 ========== */
+
+.join-title {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-bottom: 100px;
+    font-size: 40px;
+    text-align: center;
+}
+
+.join-title::before,
+.join-title::after {
+    content: "";
+    width: 22%;
+    margin: 0 100px;
+    border-top: 1px solid black;
+}
+
+.join-right {
+    position: relative;
+    width: 55%;
+    margin-top: 20px;
+}
+
+.join-right-text {
+    font-size: 32px;
+    font-weight: bold;
+    line-height: 1.6;
+}
+
+.join-content {
+    margin-bottom: 24px;
+    font-size: 24px;
+    line-height: 1.8;
+}
+
+.join-content span {
+    font-weight: bold;
+    color: #009944;
+}
+
+.join-left {
+    position: relative;
+    width: 45%;
+    margin-top: 50px;
+}
+
+.join-left-text {
+    position: relative;
+    height: 220px;
+}
+
+.vertical-par {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    display: flex;
+    gap: 10px;
+    transform: translateX(-50%);
+    z-index: 2;
+}
+
+.vertical {
+    writing-mode: vertical-rl;
+    font-size: 36px;
+    font-weight: bold;
+    line-height: 2;
+    letter-spacing: 0.5em;
+}
+
+
+
+/* ========== 3. ビジュアルパーツ（画像・ボタン・英語円形） ========== */
+
+.join-image {
+    position: relative;
+    width: 80%;
+    height: 70%;
+    margin: 50px auto 0;
+    overflow: hidden;
+    border-radius: 300px 300px 0 0;
+    z-index: 1;
+}
+
+.join-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.btn-frame {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    border: 3px solid;
+    border-radius: 40px;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    color: #009944;
+    background-color: #fff;
+    overflow: hidden;
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+.circle-text a {
+    padding: 20px 70px;
+    margin-top: 40px;
+    font-size: 24px;
+}
+
+.circle-text .cta-icon {
+    width: 56px;
+    height: 56px;
+    line-height: 56px;
+}
+
+
+
+.cta-icon {
+    display: inline-block;
+    align-items: center;
+    width: 32px;
+    height: 32px;
+    margin-right: 16px;
+    line-height: 32px;
+    border-radius: 50%;
+    background-color: #009944;
+    color: #fff;
+    transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+.cta-text {
+    transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+.btn:hover {
+    background-color: #009944;
+    color: #fff;
+    border-color: #fff;
+}
+
+.btn:hover .cta-icon {
+    transform: translateX(300%);
+    opacity: 0;
+}
+
+.btn:hover .cta-text {
+    transform: translateX(-30%);
+}
+
+
+
+/* ========== 4. 英語円形アニメーション ========== */
+
+.circle-text-wrapper {
+    position: relative;
+    width: 700px;
+    height: 700px;
+    margin-left: 0;
+    margin-right: auto;
+    overflow: visible;
+    z-index: 1;
+}
+
+.circle-text-svg {
+    width: 100%;
+    height: 100%;
+    transform-origin: center center;
+    animation: rotate-circle 30s linear infinite;
+}
+
+.circle-text-svg text {
+    font-size: 72px;
+    font-weight: bold;
+    letter-spacing: 0.05em;
+}
+
+@keyframes rotate-circle {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.circle-center-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    z-index: 2;
+}
+
+
+
+/* ------------------------
+SP
+--------------------------- */
+/* ========== media ========== */
+@media (max-width: 1024px) {
+    /*-------------------------------------------
+    共通
+    -------------------------------------------*/
+    /* header */
+    .site-nav {
+        display: none;
+    }
+
+    .menu-container {
+        position: relative;
+        width: 100px;
+        height: 100px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .cloud-menu {
+        position: absolute;
+        width: 53px;
+        height: 59px;
+        background: #D8F1FB;
+        border-radius: 50%;
+        box-shadow: -23px 6px #D8F1FB, 24px 1px 0 -2px #D8F1FB;
+    }
+
+    /* ハンバーガーアイコン */
+    .hamburger {
+        position: relative;
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-around;
+        width: 40px;
+        height: 30px;
+        cursor: pointer;
+    }
+
+    .hamburger span {
+        display: block;
+        height: 5px;
+        background: #fff;
+        border-radius: 5px;
+        transition: all 0.4s ease;
+    }
+
+    /* バツに変形（クリック時） */
+    .hamburger.active span:nth-child(1) {
+        transform: translateY(10px) rotate(45deg);
+    }
+    .hamburger.active span:nth-child(2) {
+        opacity: 0;
+    }
+    .hamburger.active span:nth-child(3) {
+        transform: translateY(-10px) rotate(-45deg);
+    }
+
+    .site-nav .nav-list {
+        display: block;
+    }
+
+    .site-nav {
+        position: fixed;
+        top: 0;
+        right: -130%; 
+        width: 100%;
+        height: 100vh;
+        background: linear-gradient(135deg, #74b9ff, #a29bfe);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transition: right 0.4s ease;
+        z-index: 10;
+        padding: 20px;
+    }
+
+    /* 表示時：右からスライドイン */
+    .site-nav.active {
+        right: 0;
+    }
+
+    /* メニューリスト */
+    .nav-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        width: 100%;
+    }
+
+    .nav-list li {
+        margin: 15px 0;
+        text-align: center;
+    }
+
+    .nav-list a {
+        display: inline-block;
+        font-size: 18px;
+        font-weight: bold;
+        text-decoration: none;
+        color: #fff;
+        transition: color 0.3s ease;
+    }
+
+    /* footer */
+    .footer-container {
+        gap: 0;
+    }
+
+    /*-------------------------------------------
+    index.html
+    -------------------------------------------*/
+    /* ----------------------
+    main
+    ------------------------- */
+     /* mainvisual */
+     .mainvisual {
+        position: relative;
+        height: 90vh;
+        overflow: hidden;
+    }
+
+    #main-text {
+        font-size: 1.6rem;
+    }
+
+    .sun {
+        right: 0;
+        top: 31%;
+        left: 0;
+    }
+
+    .sun span {
+        width: 40px;
+        height: 40px;
+    }
+
+    .kv-text h2 {
+        font-size: 5rem;
+        margin-top: 8vh;
+    }
+
+    .kv-icon {
+        bottom: 0;
+        width: 650px;
+    }
+
+    .kv-cloud {
+        bottom: 0;
+        width: 1100px;
+        top: 55%;
+        left: 0;
+    }
+
+    .kv-cloud-front {
+        bottom: -38%;
+        width: 1200px;
+        left: 0;
+    }
+
+    /* metaleaf */
+
+    /* event セクションのモバイル対応 */
+
+    .visible {
+        font-size: 3rem;
+    }
+    .event-flex {
+        margin-top: 5vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+        padding: 0 20px;
+    }
+
+    .circle {
+        width: 500px;
+        height: 500px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #ff8c00 0%, #ffa500 100%);
+        box-shadow: 0 10px 30px rgba(255, 165, 0, 0.3);
+        margin-bottom: 20px;
+        animation: pulse 3s ease-in-out infinite;
+    }
+
+    .circle:nth-child(2) {
+        border-radius: 50%;
+    }
+
+    .circle h3 {
+        font-size: 1.8rem;
+        font-weight: bold;
+        text-align: center;
+        color: white;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .circle-text {
+        max-width: 100%;
+        font-weight: bold;
+        font-size: 1.8rem;
+        margin: 0;
+        text-align: center;
+        padding: 0 15px;
+    }
+
+    .circle-text p {
+        margin-top: 20px;
+        line-height: 1.6;
+        color: #333;
+    }
+
+    .circle-text p:first-child {
+        font-size: 2rem;
+        color: #009944;
+        font-weight: 900;
+        margin-bottom: 15px;
+    }
+
+    .btn-frame {
+        margin-top: 30px;
+        margin-bottom: 20px;
+    }
+
+    .circle-text a {
+        border-radius: 50px;
+    }
+
+    .btn {
+        box-shadow: 0 4px 15px rgba(0, 153, 68, 0.3);
+    }
+
+    .cta-icon {
+        width: 28px;
+        height: 28px;
+        line-height: 28px;
+        margin-right: 12px;
+        font-size: 14px;
+    }
+
+    /* reverse レイアウトの調整 */
+    .event-flex.reverse {
+        flex-direction: column-reverse;
+    }
+
+    .event-flex.reverse .circle-text {
+        margin: 0;
+        order: 1;
+    }
+
+    .event-flex.reverse .circle {
+        order: 2;
+    }
+
+    .voice-grid {
+        display: block;
+        margin-bottom: 40px;
+    }
+
+    /* h4 タイトルの調整 */
+    .sec-title {
+        margin-top: 8vh;
+        margin-bottom: 40px;
+        font-size: 1.5rem;
+        padding: 0 20px;
+    }
+
+    .sec-title::before,
+    .sec-title::after {
+        width: 20%;
+    }
+
+    .detail-text {
+        display: block;
+    }
+
+    .detail-img {
+        margin: 0;
+    }
+
+    .detail-group:nth-child(even) .detail-img {
+        margin:20px 0 0 0;
+    }
+
+    .detail-group:nth-child(odd) .detail-img {
+        margin:20px 0 0 0;
+    }
+
+    .voice-card {
+        margin-bottom: 50px;
+    }
+
+    #card-text {
+        font-size: 1.6rem;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    /* contact */
+
+    .contact-text {
+        margin-bottom: 0;
+    }
+
+    .contact p {
+        font-size: 2rem;
+    }
+
+    .sns {
+        flex-direction: row;
+        gap: 40px;
+        justify-content: center;
+        margin-top: 30px;
+    }
+    
+    .sns a {
+        width: 320px;
+        padding: 25px;
+        background: #E8F8FF;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        text-align: center;
+    }
+    
+    .sns a:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        border-color: rgba(0, 153, 68, 0.3);
+    }
+    
+    .sns a p {
+        font-size: 1.5rem; /* ご希望のサイズ */
+        font-weight: bold;
+        margin: 12px 0;
+        color: #333;
+    }
+    
+    .sns a p:last-child {
+        font-size: 1.1rem;
+        color: #666;
+        margin-top: 18px;
+    }
+    
+    .sns a img {
+        width: 140px;
+        height: 140px;
+        border-radius: 18px;
+        object-fit: cover;
+        margin: 10px auto;
+        display: block;
+        box-shadow: 0 7px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    /* ========== 1. 全体レイアウト ========== */
+    /* ========== 2. 個別スタイル =========== */
+    /* ========== 3. タイポグラフィ ========== */
+    /* ========== 4. ビジュアル ========== */
+    /* ========== 5. アニメーション ========== */
+
+    /*-------------------------------------------
+    metaleaf.html
+    -------------------------------------------*/
+    /* ----------------------
+    main
+    ------------------------- */
+    .mainvisual .floating {
+        width: 10rem;
+        height: 10rem;
+    }
+
+    .mainvisual .floating::before,
+    .mainvisual .floating::after {
+        width: 2rem;
+        height: 2rem;
+    }
+
+    .main-taitle {
+        font-size: 2.8rem;
+        margin-bottom: 35px;
+    }
+
+    .scroll-arrow {
+        bottom: 30px;
+        padding: 12px;
+    }
+
+    .scroll-text {
+        font-size: 14px;
+    }
+
+    /* 説明セクション */
+    .explanation {
+        padding: 70px 4%;
+    }
+
+    .explanation h3 {
+        font-size: 2rem;
+        margin-bottom: 30px;
+    }
+
+    .explanation p {
+        font-size: 1.1rem;
+        line-height: 1.8;
+    }
+
+    /* 特徴・イベントセクション */
+    .feature,
+    .event {
+        padding: 70px 4%;
+    }
+
+    .section-title {
+        font-size: 2.2rem;
+        margin-bottom: 50px;
+    }
+
+    .feature-box,
+    .event-box {
+        gap: 50px;
+        padding: 35px;
+        height: 450px;
+    }
+
+    .feature-image,
+    .event-image {
+        width: 45%;
+        flex: 1;
+    }
+
+    .feature-image img,
+    .event-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 15px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .feature-text,
+    .event-text {
+        width: 55%;
+        padding: 25px;
+        height: 400px;
+    }
+
+    .feature-text h3,
+    .event-text h3 {
+        font-size: 1.5rem;
+        margin-bottom: 18px;
+    }
+
+    .feature-text p,
+    .event-text p {
+        font-size: 1.1rem;
+        line-height: 1.7;
+    }
+
+    /* セミナーセクション */
+    .seminar {
+        padding: 70px 4%;
+    }
+
+    .seminar .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px;
+        padding: 30px;
+    }
+
+    .seminar .item {
+        padding: 30px;
+    }
+
+    .seminar .item-title {
+        font-size: 1.3rem;
+    }
+
+    .seminar .skill {
+        font-size: 0.95rem;
+    }
+
+
+    /* フローティング要素 */
+    .floating:nth-child(1) {
+        width: 7rem;
+        height: 7rem;
+    }
+
+    .floating:nth-child(2) {
+        width: 10rem;
+        height: 10rem;
+    }
+
+    .floating:nth-child(3) {
+        width: 4rem;
+        height: 4rem;
+    }
+
+    .floating:nth-child(4) {
+        width: 5rem;
+        height: 5rem;
+    }
+
+    .floating:nth-child(5) {
+        width: 6rem;
+        height: 6rem;
+    }
+
+    .floating:nth-child(6) {
+        width: 5rem;
+        height: 5rem;
+    }
+
+    .floating:nth-child(7) {
+        width: 3rem;
+        height: 3rem;
+    }
+
+    .floating:nth-child(9) {
+        width: 4rem;
+        height: 4rem;
+    }
+
+    .floating:nth-child(10) {
+        width: 5rem;
+        height: 5rem;
+    }
+
+    .floating:nth-child(11) {
+        width: 6rem;
+        height: 6rem;
+    }
+
+    .floating:nth-child(12) {
+        width: 4rem;
+        height: 4rem;
+    }
+
+    .floating:nth-child(13) {
+        width: 5rem;
+        height: 5rem;
+    }
+
+    .floating:nth-child(14) {
+        width: 3rem;
+        height: 3rem;
+    }
+
+    .floating:nth-child(15) {
+        width: 4rem;
+        height: 4rem;
+    }
+
+    /* ========== 1. 全体レイアウト ========== */
+    /* ========== 2. 個別スタイル =========== */
+    /* ========== 3. タイポグラフィ ========== */
+    /* ========== 4. ビジュアル ========== */
+    /* ========== 5. アニメーション ========== */
+
+    /*-------------------------------------------
+    schedule.html
+    -------------------------------------------*/
+
+    /* 位置 */
+    .cloud {
+        position: absolute;
+        width: 300px;
+        height: 30vh;
+    }
+
+    .cloud-wrapper-left {
+        transform: translate(-8vw, 16vh);
+    }
+
+    .cloud-wrapper-right {
+        transform: translate(8vw, 16vh);
+    }
+
+    .cloud-wrapper-left .cloud-back {
+        transform: translate(-10vw, -5vh);
+    }
+
+    .cloud-wrapper-right .cloud-back {
+        transform: translate(10vw, -5vh);
+    }
+
+    .circle-center-content {
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        max-width: 100%;
+    }
+
+    .vertical-par {
+        flex-direction: row;
+        position: relative;
+        top: 0;
+        left: 0;
+        transform: none;
+        justify-content: center;
+        margin-bottom: 20px;
+    }
+
+    .time-section {
+        margin-bottom: 150px;
+    }
+
+
+
+    /* ボックス */
+    .content-flex {
+        flex-direction: column;
+        height: auto;
+        gap: 40px;
+    }
+
+    .content-wrapper {
+        height: auto;
+        padding: 60px 0;
+    }
+
+    .schedule-text,
+    .schedule-image {
+        width: 90%;
+        margin: 0 auto;
+    }
+
+    .schedule-image {
+        backdrop-filter: none;
+        border: none;
+        box-shadow: none;
+    }
+
+    .join-us {
+        padding-bottom: 50px;
+    }
+
+    .item-flex {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .join-left,
+    .join-right {
+        width: 100%;
+        padding: 3% 2%;
+        margin-top: 0;
+    }
+
+    .join-left-text {
+        height: 100%;
+    }
+
+    .circle-text-wrapper {
+        width: 100%;
+        height: 100%;
+        margin: 0 auto;
+    }
+
+
+    /* 文字サイズ・スタイル */
+    #main-text-copy h2 {
+        font-size: 96px;
+    }
+
+    .schedule-text {
+        text-align: center;
+        font-size: 24px;
+        padding: 0 5%;
+    }
+
+    .schedule-text p {
+        text-align: center;
+        font-size: 24px;
+    }
+
+    .schedule-content {
+        font-size: 22px;
+        align-items: center;
+    }
+
+    .schedule-content p {
+        text-align: center;
+        font-size: 24px;
+    }
+
+    .time {
+        font-size: 32px;
+        margin: 20px 50px;
+        text-align: center;
+    }
+
+    .join-title {
+        font-size: 40px;
+        margin-bottom: 30px;
+    }
+
+    .join-title::before,
+    .join-title::after {
+        width: 23%;
+        margin: 0 50px;
+    }
+
+    .vertical {
+        writing-mode: horizontal-tb;
+        letter-spacing: normal;
+        text-align: left;
+        font-size: 32px;
+    }
+
+    .join-right-text {
+        text-align: center;
+    }
+
+    .join-content {
+        font-size: 18px;
+        text-align: left;
+    }
+
+    .btn {
+        font-size: 14px;
+        padding: 8px 16px;
+    }
+
+    .cta-icon {
+        width: 24px;
+        height: 24px;
+        margin-right: 10px;
+    }
+
+    .stars-container {
+        z-index: -5;
+    }
+
+    .join-image {
+        height: 100%;
+        margin: auto;
+        border-radius: 0;
+    }
+}
+
+@media (max-width: 430px) {
+    /*-------------------------------------------
+    共通
+    -------------------------------------------*/
+    /* header */
+
+    .site-nav {
+        display: none;
+    }
+
+    .menu-container {
+        position: relative;
+        width: 100px;
+        height: 100px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .cloud-menu {
+        position: absolute;
+        width: 53px;
+        height: 59px;
+        background: #D8F1FB;
+        border-radius: 50%;
+        box-shadow: -23px 6px #D8F1FB, 24px 1px 0 -2px #D8F1FB;
+    }
+
+    /* ハンバーガーアイコン */
+    .hamburger {
+        position: relative;
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-around;
+        width: 40px;
+        height: 30px;
+        cursor: pointer;
+    }
+
+    .hamburger span {
+        display: block;
+        height: 5px;
+        background: #fff;
+        border-radius: 5px;
+        transition: all 0.4s ease;
+    }
+
+    /* バツに変形（クリック時） */
+    .hamburger.active span:nth-child(1) {
+        transform: translateY(10px) rotate(45deg);
+    }
+    .hamburger.active span:nth-child(2) {
+        opacity: 0;
+    }
+    .hamburger.active span:nth-child(3) {
+        transform: translateY(-10px) rotate(-45deg);
+    }
+
+    .site-nav .nav-list {
+        display: block;
+    }
+
+    .site-nav {
+        position: fixed;
+        top: 0;
+        right: -100%; 
+        width: 100%;
+        height: 100vh;
+        background: linear-gradient(135deg, #74b9ff, #a29bfe);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transition: right 0.4s ease;
+        z-index: 10;
+        padding: 20px;
+    }
+
+    /* 表示時：右からスライドイン */
+    .site-nav.active {
+        right: 0;
+    }
+
+    /* メニューリスト */
+    .nav-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        width: 100%;
+    }
+
+    .nav-list li {
+        margin: 15px 0;
+        text-align: center;
+    }
+
+    .nav-list a {
+        display: inline-block;
+        font-size: 18px;
+        font-weight: bold;
+        text-decoration: none;
+        color: #fff;
+        transition: color 0.3s ease;
+    }
+
+    /* footer */
+    footer {
+        padding-bottom: 20px;
+    }
+
+    .container {
+        margin-bottom: 30px;
+    }
+
+    .footer-container .border {
+        width: 80%;
+        height: 1px;
+    }
+
+    .footer-left,
+    .footer-middle,
+    .footer-right {
+        width: 80%;
+        padding: 15px 10px;
+    }
+
+    .footer-bottom {
+        padding: 15px 5px 120px 5px;
+    }
+
+    .footer-bottom p {
+        margin-bottom: 10px;
+    }
+
+    .footer-links {
+        width: 50%;
+    }
+
+    .footer-links a {
+        margin-right: 0;
+        margin-bottom: 15px;
+    }
+
+    .footer-box {
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+
+    /*-------------------------------------------
+    index.html
+    -------------------------------------------*/
+    /* ----------------------
+    main
+    ------------------------- */
+    .mainvisual {
+        position: relative;
+        height: 50vh;
+        overflow: hidden;
+    }
+
+    #main-text {
+        font-size: 1.3rem;
+        top: 2%;
+    }
+
+    .sun {
+        width: 600px;
+        height: 600px;
+        left: 22%;
+        top: 21%;
+    }
+
+    .sun span {
+        width: 30px;
+        height: 30px;
+    }
+
+    .sun span:first-child {
+        left: 25%;
+    }
+
+    .sun span:last-child {
+        left: 32%;
+        top: 5%;
+    }
+    .kv-icon {
+        bottom: 10%;
+        width: 300px;
+    }
+
+    .kv-cloud {
+        bottom: 0;
+        top: 50%;
+        left: 10%;
+        width: 500px;
+    }
+
+    .kv-cloud-front {
+        width: 500px;
+        bottom: -20%;
+        right: -23px;
+    }
+
+    .visible {
+        margin: 4vh 0 0 5%;
+        font-size: 2rem;
+    }
+
+    .visible span {
+        color: green;
+        text-shadow: 4px 4px 4px #006400;
+    }
+
+    /* event セクションのモバイル対応 */
+    .event-flex {
+        margin-top: 5vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+        padding: 0 20px;
+    }
+
+    .circle {
+        width: 280px;
+        height: 280px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #ff8c00 0%, #ffa500 100%);
+        box-shadow: 0 10px 30px rgba(255, 165, 0, 0.3);
+        margin-bottom: 20px;
+        animation: pulse 3s ease-in-out infinite;
+    }
+
+    .circle:nth-child(2) {
+        border-radius: 50%;
+    }
+
+    .circle h3 {
+        font-size: 1.8rem;
+        font-weight: bold;
+        text-align: center;
+        color: white;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .circle-text {
+        max-width: 100%;
+        font-weight: bold;
+        font-size: 1.1rem;
+        margin: 0;
+        text-align: center;
+        padding: 0 15px;
+    }
+
+    .circle-text p {
+        margin-top: 20px;
+        line-height: 1.6;
+        color: #333;
+    }
+
+    .circle-text p:first-child {
+        font-size: 1.3rem;
+        color: #009944;
+        font-weight: 900;
+        margin-bottom: 15px;
+    }
+
+    .btn-frame {
+        margin-top: 30px;
+        margin-bottom: 20px;
+    }
+
+    .btn {
+        box-shadow: 0 4px 15px rgba(0, 153, 68, 0.3);
+    }
+
+    .circle-text a {
+        padding: 15px 40px;
+        margin-top: 40px;
+        font-size: 16px;
+    }
+    
+    .circle-text .cta-icon {
+        width: 32px;
+        height: 32px;
+        line-height: 32px;
+    }
+
+    .cta-icon {
+        width: 28px;
+        height: 28px;
+        line-height: 28px;
+        margin-right: 12px;
+        font-size: 14px;
+    }
+
+    /* reverse レイアウトの調整 */
+    .event-flex.reverse {
+        flex-direction: column;
+    }
+
+    .event-flex.reverse .circle-text {
+        margin: 0;
+        order: 1;
+    }
+
+    .event-flex.reverse .circle {
+        order: 2;
+    }
+
+    /* h4 タイトルの調整 */
+    .sec-title {
+        margin-top: 8vh;
+        margin-bottom: 40px;
+        font-size: 1.5rem;
+        padding: 0 20px;
+    }
+
+    .sec-title::before,
+    .sec-title::after {
+        width: 20%;
+    }
+
+    /* detail セクションのモバイル対応 */
+    .detail-flex {
+        flex-direction: column;
+        margin-top: 50px;
+        gap: 20px;
+        padding: 0 20px;
+    }
+
+    .detail-flex p {
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+    }
+
+    .detail-text {
+        padding: 40px 20px;
+        max-width: 100%;
+        margin: 0;
+        border-radius: 15px;
+        background: linear-gradient(135deg, #fff5e6 0%, #ffe4b5 100%);
+        border: 2px solid #ffa500;
+    }
+
+    .detail-text p {
+        font-size: 1rem;
+        line-height: 1.5;
+        margin: 0;
+    }
+
+    .detail-img {
+        margin: 0;
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .detail-img img {
+        width: 100%;
+        height: auto;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    /* 偶数番目のdetail-groupの調整 */
+    .detail-group:nth-child(even) .detail-flex {
+        flex-direction: column;
+    }
+
+    .detail-group:nth-child(even) .detail-img {
+        margin: 0;
+    }
+
+    /* warp クラスの調整 */
+    .warp {
+        margin: 0 auto 60px;
+        padding: 0 4%;
+    }
+
+    /* モバイルではホバー効果を無効化し、常に表示 */
+    .voice-card::before {
+        display: none;
+    }
+
+    .voice-card:hover {
+        transform: none;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .voice {
+        padding: 40px 4%;
+    }
+
+    .voice-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .voice-card {
+        height: 300px;
+        padding: 20px;
+    }
+
+    .voice-card-inner {
+        height: 260px;
+    }
+
+    .voice-card-front {
+        height: 260px;
+        padding: 20px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .voice-card-back {
+        height: 260px;
+        padding: 20px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        overflow-y: auto;
+    }
+
+    .voice-card-subtitle {
+        font-size: 0.9rem;
+        margin-bottom: 15px;
+        line-height: 1.5;
+        font-weight: 600;
+        color: var(--accent-color);
+    }
+
+    .voice-card-detail {
+        text-align: left;
+        width: 100%;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+    }
+
+    .voice-card-detail p {
+        font-size: 0.85rem;
+        line-height: 1.6;
+        margin-bottom: 10px;
+        color: var(--text-color);
+    }
+
+    .voice-card-detail strong {
+        color: var(--accent-color);
+        font-weight: 600;
+    }
+    
+    .voice-card-title {
+        font-size: 0.8rem;
+    }
+
+    /* CONTACT セクションのモバイル対応 */
+    .contact {
+        padding: 0 20px;
+        margin-bottom: 40px;
+    }
+
+    .contact-text {
+        margin-bottom: 5vh;
+    }
+
+    .contact-text p {
+        font-size: 1.2rem;
+        line-height: 1.8;
+        margin-bottom: 15px;
+    }
+
+    .typing {
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+    }
+
+    .sns {
+        flex-direction: column;
+        gap: 30px;
+        align-items: center;
+        margin-top: 30px;
+    }
+
+    .sns a {
+        width: 100%;
+        max-width: 280px;
+        padding: 20px;
+        background: #E8F8FF;
+        border-radius: 20px;
+        transition: all 0.3s ease;
+        text-align: center;
+    }
+
+    .sns a:hover {
+        transform: translateY(-5px);
+    }
+
+    .sns a p {
+        font-size: 1.1rem;
+        font-weight: bold;
+        margin: 10px 0;
+        color: #333;
+    }
+
+    .sns a p:last-child {
+        font-size: 0.9rem;
+        color: #666;
+        margin-top: 15px;
+    }
+
+    .sns a img {
+        width: 120px;
+        height: 120px;
+        border-radius: 15px;
+        object-fit: cover;
+        margin: 10px auto;
+        display: block;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    /*-------------------------------------------
+    metaleaf.html
+    -------------------------------------------*/
+    /* ----------------------
+    main
+    ------------------------- */
+    .main-taitle {
+        font-size: 2rem;
+        margin-bottom: 25px;
+        text-align: center;
+    }
+
+    .mainvisual .floating {
+        width: 6rem;
+        height: 6rem;
+    }
+
+    .mainvisual .floating::before,
+    .mainvisual .floating::after {
+        width: 2rem;
+        height: 2rem;
+    }
+
+    .scroll-arrow {
+        bottom: 20px;
+        padding: 10px;
+    }
+
+    .scroll-text {
+        font-size: 12px;
+    }
+
+    /* 説明セクション */
+    .explanation {
+        padding: 40px 4%;
+    }
+
+    .explanation h3 {
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    .explanation p {
+        font-size: 0.95rem;
+        line-height: 1.7;
+        text-align: center;
+    }
+
+    /* 特徴・イベントセクション */
+    .feature,
+    .event {
+        padding: 40px 4%;
+    }
+
+    .section-title {
+        font-size: 1.6rem;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+
+    .feature-box,
+    .event-box {
+        flex-direction: column;
+        height: auto;
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .feature-image,
+    .event-image {
+        width: 100%;
+        height: 100%;
+        margin: 0 auto;
+    }
+
+    .feature-image img,
+    .event-image img {
+        width: 100%;
+        height: 100%;
+        max-width: 430px;
+        max-height: 430px;
+        border-radius: 15px;
+    }
+
+    .feature-text,
+    .event-text {
+        width: 100%;
+        text-align: center;
+        padding: 15px;
+        height: auto;
+    }
+
+    .feature-text h3,
+    .event-text h3 {
+        font-size: 1.3rem;
+        margin-bottom: 12px;
+    }
+
+    .feature-text p,
+    .event-text p {
+        font-size: 0.9rem;
+        line-height: 1.6;
+    }
+
+    /* セミナーセクション */
+    .seminar {
+        padding: 40px 4%;
+    }
+
+    .seminar .grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .seminar .item {
+        padding: 20px;
+    }
+
+    .seminar .item-title {
+        font-size: 1.2rem;
+    }
+
+    .seminar .skill {
+        font-size: 0.85rem;
+    }
+
+    /* 参加者の声セクション */
+    .voice {
+        padding: 40px 4%;
+    }
+
+    .voice-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .voice-card {
+        height: 300px;
+        padding: 20px;
+    }
+
+    .voice-card-image {
+        width: 100px;
+        height: 100px;
+        margin: 0 auto;
+        border-radius: 50%;
+    }
+
+    .voice-card-title {
+        font-size: 0.8rem;
+    }
+
+    .voice-card-quote {
+        font-size: 0.8rem;
+    }
+
+    .voice-card-name {
+        font-size: 0.8rem;
+    }
+
+    .voice-card-front {
+        height: 260px;
+        padding: 20px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .voice-card-inner {
+        height: 260px;
+    }
+
+    .voice-card-back {
+        height: 260px;
+        padding: 20px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        overflow-y: auto;
+    }
+
+    .voice-card-subtitle {
+        font-size: 0.9rem;
+        margin-bottom: 15px;
+        line-height: 1.5;
+        font-weight: 600;
+        color: var(--accent-color);
+    }
+
+    .voice-card-detail {
+        text-align: left;
+        width: 100%;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+    }
+
+    .voice-card-detail p {
+        font-size: 0.85rem;
+        line-height: 1.6;
+        margin-bottom: 10px;
+        color: var(--text-color);
+    }
+
+    .voice-card-detail strong {
+        color: var(--accent-color);
+        font-weight: 600;
+    }
+
+    /* フローティング要素 */
+    .floating:nth-child(1) {
+        width: 4rem;
+        height: 4rem;
+    }
+
+    .floating:nth-child(2) {
+        width: 10rem;
+        height: 10rem;
+    }
+
+    .floating:nth-child(3) {
+        width: 2rem;
+        height: 2rem;
+    }
+
+    .floating:nth-child(4) {
+        width: 3rem;
+        height: 3rem;
+    }
+
+    .floating:nth-child(5) {
+        width: 4rem;
+        height: 4rem;
+    }
+
+    .floating:nth-child(6) {
+        width: 3rem;
+        height: 3rem;
+    }
+
+    .floating:nth-child(7) {
+        width: 5rem;
+        height: 5rem;
+    }
+
+    .floating:nth-child(8) {
+        width: 3rem;
+        height: 3rem;
+    }
+
+    .floating:nth-child(9) {
+        width: 4rem;
+        height: 4rem;
+    }
+
+    .floating:nth-child(10) {
+        width: 3rem;
+        height: 3rem;
+    }
+
+    .floating:nth-child(11) {
+        width: 5rem;
+        height: 5rem;
+    }
+
+    .floating:nth-child(12) {
+        width: 3rem;
+        height: 3rem;
+    }
+
+    .floating:nth-child(13) {
+        width: 4rem;
+        height: 4rem;
+    }
+
+    .floating:nth-child(14) {
+        width: 3rem;
+        height: 3rem;
+    }
+
+    .floating:nth-child(15) {
+        width: 5rem;
+        height: 5rem;
+    }
+
+
+    /*-------------------------------------------
+    schedule.html
+    -------------------------------------------*/
+    /* ----------------------
+    main
+    ------------------------- */
+
+    /* ===== 1. Layout / Position ===== */
+    .cloud {
+        position: absolute;
+    }
+
+    .cloud-wrapper-left {
+        transform: translate(-10vw, 3vh);
+    }
+
+    .cloud-wrapper-right {
+        transform: translate(-20vw, 3vh);
+    }
+
+    .cloud-wrapper-left .cloud-back {
+        transform: translate(-15vw, -6vh);
+    }
+
+    .cloud-wrapper-right .cloud-back {
+        transform: translate(15vw, -6vh);
+    }
+
+    .footer-container {
+        flex-direction: column;
+        margin-top: 20px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+    }
+
+    .footer-links {
+        flex-direction: column;
+    }
+
+    .page-top {
+        top: 88%;
+        left: 50%;
+        transform: translate(-50%, 0);
+    }
+
+    .content-flex {
+        flex-direction: column;
+    }
+
+    .time {
+        flex-direction: column;
+        text-align: left;
+    }
+
+    /* ===== 2. Box-model ===== */
+    .cloud-wrapper-left,
+    .cloud-wrapper-right {
+        width: 15vw;
+        height: 10vh;
+    }
+
+    .cloud {
+        width: 200px;
+        height: 20vh;
+    }
+
+    
+
+    .content-flex {
+        padding: 20px;
+    }
+
+    .schedule-text,
+    .schedule-image {
+        width: 100%;
+    }
+
+    .schedule-content {
+        padding: 0 10px;
+    }
+
+    .time {
+        margin: 10px 20px;
+    }
+
+    .time-indent {
+        margin-right: 0;
+    }
+
+    .time-line {
+        width: 130px;
+    }
+
+    .back-color {
+        height: 50px;
+    }
+
+    .btn {
+        padding: 6px 12px;
+    }
+
+    /* ===== 3. Typography ===== */
+    #main-text-copy h2 {
+        font-size: 72px;
+    }
+
+    #main-text h2 {
+        font-size: 32px;
+    }
+
+    p {
+        font-size: 0.9rem !important;
+    }
+
+    .footer-links a {
+        font-size: 0.9rem;
+    }
+
+    .schedule-text,
+    .schedule-image {
+        font-size: 18px;
+    }
+
+    .schedule-content {
+        font-size: 16px;
+    }
+
+    .time {
+        font-size: 1.6rem;
+    }
+
+    .join-title {
+        font-size: 32px;
+    }
+
+    .join-right-text {
+        font-size: 20px;
+    }
+
+    .btn {
+        font-size: 12px;
+    }
+
+    /* ===== 4. Visual ===== */
+    .circle-text-svg {
+        max-width: 480px;
+    }
+
+    /* ===== 5. Animation & Misc ===== */
+    @keyframes fuwafuwa {
+        0%   { transform: translate(-50%, 0); }
+        50%  { transform: translate(-50%, -10px); }
+        100% { transform: translate(-50%, 0); }
+    }
+}
+
+
+
+
